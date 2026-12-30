@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Console web da API de tarefas Pauta: projetos, cadastro rápido em linguagem natural, prazos, prioridades e estatísticas." />
+    <meta name="theme-color" content="#f4f4f0" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Pauta API — console</title>
+  </head>
+  <body>
+    <div class="shell" id="app" data-state="loading">
+      <aside class="side" aria-label="Navegação">
+        <a class="brand" href="./">pauta<span>/api</span></a>
+
+        <nav class="views" aria-label="Visões">
+          <button type="button" data-view="today" aria-current="true">Hoje <span class="count" data-count="today"></span></button>
+          <button type="button" data-view="upcoming">Próximos 7 dias <span class="count" data-count="upcoming"></span></button>
+          <button type="button" data-view="overdue">Atrasadas <span class="count count--alert" data-count="overdue"></span></button>
+          <button type="button" data-view="open">Todas abertas <span class="count" data-count="open"></span></button>
+          <button type="button" data-view="done">Concluídas <span class="count" data-count="done"></span></button>
+        </nav>
+
+        <div class="side__section">
+          <p class="side__label">Projetos</p>
+          <nav class="projects" id="projects" aria-label="Projetos"></nav>
+          <form class="new-project" id="project-form" autocomplete="off">
+            <label class="visually-hidden" for="project-name">Novo projeto</label>
+            <input id="project-name" maxlength="60" placeholder="+ Novo projeto" />
+          </form>
+          <p class="field-error" id="project-error" role="alert"></p>
+        </div>
+
+        <div class="side__section stats" aria-labelledby="stats-title">
+          <p class="side__label" id="stats-title">Concluídas nos últimos 7 dias</p>
+          <div class="bars" id="bars" role="img"></div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="main__head">
+          <div>
+            <h1 id="title">Hoje</h1>
+            <p class="main__sub" id="subtitle"></p>
+          </div>
+          <label class="search">
+            <span class="visually-hidden">Buscar tarefas</span>
+            <input id="search" type="search" placeholder="Buscar…" maxlength="100" />
+          </label>
+        </header>
+
+        <form class="quick" id="quick-form" autocomplete="off">
+          <label for="quick-input" class="visually-hidden">Nova tarefa</label>
+          <input id="quick-input" maxlength="300" placeholder="Ex.: Pagar internet amanhã !alta #casa" aria-describedby="quick-preview" />
+          <button type="submit" class="btn btn--primary">Adicionar</button>
+        </form>
+        <p class="quick__preview" id="quick-preview" aria-live="polite"></p>
+        <p class="field-error" id="quick-error" role="alert"></p>
+
+        <div class="notice" id="notice" role="alert" hidden></div>
+
+        <ul class="tasks" id="tasks" aria-label="Tarefas"></ul>
+        <p class="empty" id="empty" hidden></p>
+        <div class="list-foot">
+          <button type="button" class="link-btn" id="clear-done" hidden>Limpar concluídas</button>
+        </div>
+      </main>
+
+      <aside class="detail" id="detail" aria-labelledby="detail-title" hidden>
+        <form class="detail__form" id="edit-form" novalidate>
+          <div class="detail__head">
+            <h2 id="detail-title">Tarefa</h2>
+            <button type="button" class="icon-btn" id="close-detail" aria-label="Fechar">×</button>
+          </div>
+          <label class="field">
+            <span>Título</span>
+            <input id="e-title" maxlength="140" />
+            <small class="field-error" data-for="title"></small>
+          </label>
+          <label class="field">
+            <span>Notas</span>
+            <textarea id="e-notes" rows="4" maxlength="2000"></textarea>
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span>Prazo</span>
+              <input id="e-due" type="date" />
+            </label>
+            <label class="field">
+              <span>Prioridade</span>
+              <select id="e-priority">
+                <option value="high">Alta</option>
+                <option value="medium">Média</option>
+                <option value="low">Baixa</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Projeto</span>
+            <select id="e-project"></select>
+          </label>
+          <label class="field">
+            <span>Etiquetas <small>(separadas por vírgula)</small></span>
+            <input id="e-tags" />
+            <small class="field-error" data-for="tags"></small>
+          </label>
+          <p class="detail__meta mono" id="e-meta"></p>
+          <p class="conflict" id="conflict" role="alert" hidden></p>
+          <div class="detail__actions">
+            <button type="submit" class="btn btn--primary">Salvar</button>
+            <button type="button" class="btn btn--danger" id="delete-task">Apagar</button>
+          </div>
+        </form>
+      </aside>
+
+      <section class="log" aria-labelledby="log-title">
+        <div class="log__head">
+          <h2 id="log-title">Requisições</h2>
+          <a href="/api/openapi.json" target="_blank" rel="noopener">openapi.json</a>
+        </div>
+        <ol class="log__list mono" id="log"></ol>
+      </section>
+    </div>
+
+    <dialog class="token" id="token-dialog" aria-labelledby="token-title">
+      <form method="dialog" id="token-form">
+        <h2 id="token-title">Token da API</h2>
+        <p>Este servidor exige um token (variável <code>API_TOKEN</code> no <code>.env</code>). Ele fica salvo só nesta aba.</p>
+        <label class="field">
+          <span>Token</span>
+          <input id="token-input" type="password" autocomplete="off" required />
+        </label>
+        <p class="field-error" id="token-error" role="alert"></p>
+        <button type="submit" class="btn btn--primary" value="ok">Entrar</button>
+      </form>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
