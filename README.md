@@ -2,11 +2,11 @@
 
 # Pauta API — API REST de tarefas
 
-[![Testes](https://github.com/NullVulp/api-task-manager/actions/workflows/testes.yml/badge.svg)](https://github.com/NullVulp/api-task-manager/actions/workflows/testes.yml)
+[![Testes](https://github.com/CodeWhispering/api-task-manager/actions/workflows/testes.yml/badge.svg)](https://github.com/CodeWhispering/api-task-manager/actions/workflows/testes.yml)
 
 API REST de tarefas em **Node.js** com o **SQLite embutido do Node** (`node:sqlite`), sem dependências no servidor: projetos, prazos, prioridades, etiquetas, **cadastro rápido em linguagem natural**, **controle de concorrência com ETag/If-Match**, estatísticas, exportação e importação. Vem com um **console web** que usa só a API e mostra cada requisição feita.
 
-> **Nível 2 da série Pauta.** O [task-manager](https://github.com/NullVulp/task-manager) (nível 1) guardava tudo no navegador. Aqui o mesmo cadastro rápido roda no servidor, os dados ficam num banco e o arquivo exportado pelo app antigo pode ser importado. O nível 3 (#96) vai adicionar colaboração.
+> **Nível 2 da série Pauta.** O [task-manager](https://github.com/CodeWhispering/task-manager) (nível 1) guardava tudo no navegador. Aqui o mesmo cadastro rápido roda no servidor, os dados ficam num banco e o arquivo exportado pelo app antigo pode ser importado. O nível 3 (#96) vai adicionar colaboração.
 
 ![Console da Pauta API](screenshots/desktop.png)
 
@@ -107,7 +107,7 @@ Gere um token com `node -e "console.log(crypto.randomBytes(24).toString('base64u
 Requisitos: **Node.js 22.13+** e npm. Funciona no Windows, Linux e macOS.
 
 ```bash
-git clone https://github.com/NullVulp/api-task-manager.git
+git clone https://github.com/CodeWhispering/api-task-manager.git
 cd api-task-manager
 npm install
 npm run dev      # API (3007) + console (5173) — abra http://localhost:5173
@@ -161,9 +161,9 @@ npm test
 
 A mesma ideia (o app de tarefas "Pauta") cresceu em três etapas, cada uma mostrando uma camada diferente:
 
-- [#16 Gerenciador de tarefas](https://github.com/NullVulp/task-manager): só no navegador: interface, cadastro rápido em linguagem natural e dados guardados no próprio navegador.
+- [#16 Gerenciador de tarefas](https://github.com/CodeWhispering/task-manager): só no navegador: interface, cadastro rápido em linguagem natural e dados guardados no próprio navegador.
 - **#28 API de tarefas (este):** o back-end: API REST com SQLite e proteção contra duas edições ao mesmo tempo (ETag/If-Match).
-- [#96 Pauta para equipes: tarefas multiusuário](https://github.com/NullVulp/team-task-manager): o produto multiusuário: equipes, papéis, atualização ao vivo e junção de edições simultâneas campo a campo.
+- [#96 Pauta para equipes: tarefas multiusuário](https://github.com/CodeWhispering/team-task-manager): o produto multiusuário: equipes, papéis, atualização ao vivo e junção de edições simultâneas campo a campo.
 
 ## Licença
 

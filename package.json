@@ -4,7 +4,7 @@
   "description": "API REST de tarefas com SQLite embutido do Node: projetos, prazos, prioridades, etiquetas, cadastro rápido em linguagem natural, ETag/If-Match, estatísticas, importação do app Pauta e OpenAPI. Inclui console web.",
   "type": "module",
   "private": true,
-  "author": "NullVulp",
+  "author": "CodeWhispering",
   "license": "MIT",
   "scripts": {
     "dev": "node scripts/dev.js",
